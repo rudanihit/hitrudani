@@ -54,7 +54,7 @@ export const PROFILE = {
   name: 'Hit Rudani',
   shortLogo: 'HIT RUDANI',
   role: 'Full-Stack Web Developer',
-  heroHeading: "Hi, I'm Hit Rudani.",
+  heroHeading: "Hello, I'm Hit Rudani.",
   heroSupporting:
     'I build responsive web applications and scalable backend systems using JavaScript, Node.js, Express.js, PHP, and modern database technologies.',
   heroTagline: 'Turning ideas into functional, reliable, and user-focused web experiences.',
