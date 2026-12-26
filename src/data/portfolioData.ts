@@ -82,7 +82,7 @@ export const ABOUT_PARAGRAPHS = [
   'I am a final-year Information Technology engineering student with a CGPA of 8.11 and hands-on experience in full-stack web development.',
   'I enjoy building practical web applications, developing RESTful APIs, working with databases, and solving real-world technical problems.',
   'My experience includes developing e-commerce platforms, backend systems, authentication workflows, and database-driven applications.',
-  'I am currently looking for entry-level Full-Stack Developer or Frontend Developer opportunities where I can contribute, learn, and grow as a developer.',
+  'I am currently looking for entry-level Full-Stack Developer or Backend Developer opportunities where I can contribute, learn, and grow as a developer.',
 ];
 
 export const ABOUT_HIGHLIGHTS = [
