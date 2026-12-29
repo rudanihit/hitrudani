@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
-import { Check, ExternalLink, Github, Info } from 'lucide-react';
+import { Check, ExternalLink, Github } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
-import { IceCreamPreview, YoutubeApiPreview } from './ProjectVisuals';
+import { DriveGuardPreview, IceCreamPreview } from './ProjectVisuals';
 import { SectionHeader } from './SectionHeader';
 import { SpotlightCard } from './ui/SpotlightCard';
 
@@ -47,7 +47,7 @@ export function Projects() {
                       {project.id === 'ice-cream-delights' ? (
                         <IceCreamPreview />
                       ) : (
-                        <YoutubeApiPreview />
+                        <DriveGuardPreview />
                       )}
                     </div>
 
@@ -67,7 +67,7 @@ export function Projects() {
                           </span>
                         </div>
 
-                        <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[var(--fg)] sm:text-[1.85rem]">
+                        <h3 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-[var(--highlight)] sm:text-[1.85rem]">
                           {project.title}
                         </h3>
                         <p className="mt-1 text-sm font-medium text-[var(--fg-muted)]">
@@ -136,15 +136,7 @@ export function Projects() {
                               </a>
                             )}
                           </div>
-                        ) : (
-                          <div className="mt-4 flex items-center gap-2 text-xs text-[var(--fg-muted)]">
-                            <Info className="h-3.5 w-3.5 shrink-0" />
-                            <span>
-                              Repository and live deployment links are not listed on the resume —
-                              available upon request.
-                            </span>
-                          </div>
-                        )}
+                        ) : null}
                       </div>
                     </div>
                   </div>

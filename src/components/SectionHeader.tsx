@@ -34,7 +34,7 @@ export function SectionHeader({
         <span className="h-2.5 w-px bg-[var(--border-strong)]" />
         <span className="text-[var(--fg-muted)]">{eyebrow}</span>
       </div>
-      <h2 className="text-3xl font-semibold tracking-[-0.032em] text-[var(--fg)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.11]">
+      <h2 className="text-3xl font-semibold tracking-[-0.032em] text-[var(--highlight)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.11]">
         {title}
       </h2>
       {description && (

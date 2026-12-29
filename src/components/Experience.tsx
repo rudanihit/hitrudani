@@ -49,7 +49,7 @@ export function Experience() {
                           <span className="text-[var(--fg-muted)]">·</span>
                           <span className="text-[var(--fg-muted)]">{exp.mode}</span>
                         </div>
-                        <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+                        <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-[var(--highlight)] sm:text-2xl">
                           {exp.role}
                         </h3>
                         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-[var(--fg-secondary)]">

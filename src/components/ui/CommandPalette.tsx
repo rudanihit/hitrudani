@@ -7,9 +7,7 @@ import {
   ExternalLink,
   Github,
   Linkedin,
-  Moon,
   Search,
-  Sun,
 } from 'lucide-react';
 import {
   EXPERIENCES,
@@ -18,7 +16,6 @@ import {
   RESUME_FILENAME,
   RESUME_PATH,
 } from '../../data/portfolioData';
-import type { Theme } from '../../hooks/useTheme';
 
 interface CommandItem {
   id: string;
@@ -32,8 +29,6 @@ interface CommandItem {
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
-  theme: Theme;
-  onToggleTheme: () => void;
 }
 
 /**
@@ -43,8 +38,6 @@ interface CommandPaletteProps {
 export function CommandPalette({
   open,
   onClose,
-  theme,
-  onToggleTheme,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -72,7 +65,7 @@ export function CommandPalette({
         id: 'action-resume',
         group: 'Actions',
         label: 'Download Resume (PDF)',
-        hint: 'Hit_Rudani_Resume.pdf',
+        hint: 'Hit_Rudani_Resume_Final7.pdf',
         icon: Download,
         action: () => {
           const a = document.createElement('a');
@@ -97,17 +90,6 @@ export function CommandPalette({
             setCopiedNotice(false);
             onClose();
           }, 700);
-        },
-      },
-      {
-        id: 'action-theme',
-        group: 'Actions',
-        label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
-        hint: 'Theme',
-        icon: theme === 'dark' ? Sun : Moon,
-        action: () => {
-          onToggleTheme();
-          onClose();
         },
       },
     ];
@@ -153,7 +135,7 @@ export function CommandPalette({
     ];
 
     return [...navCommands, ...actionCommands, ...linkCommands];
-  }, [onClose, onToggleTheme, theme, veloopDemo]);
+  }, [onClose, veloopDemo]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -49,7 +49,7 @@ export function Certifications() {
                         {cert.tag}
                       </span>
                     </div>
-                    <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[var(--fg)]">
+                    <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[var(--highlight)]">
                       {cert.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[var(--fg-secondary)]">
@@ -87,7 +87,7 @@ export function Certifications() {
                         <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-bright)]">
                           {item.meta}
                         </span>
-                        <h3 className="mt-1 text-lg font-semibold tracking-[-0.015em] text-[var(--fg)]">
+                        <h3 className="mt-1 text-lg font-semibold tracking-[-0.015em] text-[var(--highlight)]">
                           {item.title}
                         </h3>
                         <p className="mt-1.5 text-sm leading-relaxed text-[var(--fg-secondary)]">

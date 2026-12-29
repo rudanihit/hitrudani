@@ -1,57 +1,30 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --bg: #fafafa;
-  --bg-subtle: #f3f4f6;
+  --bg: #ffffba;
+  --bg-subtle: #ffffcf;
   --surface: #ffffff;
-  --surface-hover: #f8f9fc;
-  --surface-glass: rgba(255, 255, 255, 0.78);
-  --surface-code: #0c0d12;
-  --border: rgba(15, 23, 42, 0.085);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --fg: #09090b;
-  --fg-secondary: #52525b;
-  --fg-muted: #71717a;
-  --accent: #4f46e5;
-  --accent-bright: #6366f1;
-  --accent-2: #0284c7;
-  --accent-soft: rgba(79, 70, 229, 0.09);
-  --grid-line: rgba(15, 23, 42, 0.048);
-  --dot-color: rgba(15, 23, 42, 0.12);
-  --spotlight-color: rgba(79, 70, 229, 0.09);
-  --spotlight-border: rgba(79, 70, 229, 0.35);
-  --glow-1: rgba(99, 102, 241, 0.11);
-  --glow-2: rgba(56, 189, 248, 0.08);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -14px rgba(15, 23, 42, 0.09);
-  --shadow-card-hover: 0 1px 2px rgba(15, 23, 42, 0.05), 0 22px 48px -18px rgba(79, 70, 229, 0.18);
-}
-
-.dark {
-  --bg: #060609;
-  --bg-subtle: #0c0d12;
-  --surface: #0f1016;
-  --surface-hover: #14151e;
-  --surface-glass: rgba(10, 11, 16, 0.72);
-  --surface-code: #0a0b11;
-  --border: rgba(255, 255, 255, 0.075);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --fg: #f4f4f6;
-  --fg-secondary: #a1a1aa;
-  --fg-muted: #71717a;
-  --accent: #6366f1;
-  --accent-bright: #818cf8;
-  --accent-2: #38bdf8;
-  --accent-soft: rgba(99, 102, 241, 0.13);
-  --grid-line: rgba(255, 255, 255, 0.032);
-  --dot-color: rgba(255, 255, 255, 0.11);
-  --spotlight-color: rgba(129, 140, 248, 0.11);
-  --spotlight-border: rgba(129, 140, 248, 0.42);
-  --glow-1: rgba(99, 102, 241, 0.18);
-  --glow-2: rgba(56, 189, 248, 0.09);
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 44px -26px rgba(0, 0, 0, 0.85);
-  --shadow-card-hover: 0 1px 0 rgba(129, 140, 248, 0.25) inset, 0 26px 60px -22px rgba(79, 70, 229, 0.28);
+  --surface-hover: #ffffe5;
+  --surface-glass: rgba(255, 255, 186, 0.88);
+  --surface-code: #1f3d2b;
+  --border: rgba(31, 61, 43, 0.16);
+  --border-strong: rgba(31, 61, 43, 0.30);
+  --fg: #1f3d2b;
+  --fg-secondary: #1f3d2b;
+  --fg-muted: #1f3d2b;
+  --highlight: #c96f42;
+  --accent: #5f6f3a;
+  --accent-bright: #4f602f;
+  --accent-2: #c9a227;
+  --accent-soft: rgba(95, 111, 58, 0.09);
+  --grid-line: rgba(31, 61, 43, 0.10);
+  --dot-color: rgba(31, 61, 43, 0.16);
+  --spotlight-color: rgba(95, 111, 58, 0.08);
+  --spotlight-border: rgba(95, 111, 58, 0.32);
+  --glow-1: rgba(95, 111, 58, 0.09);
+  --glow-2: rgba(201, 162, 39, 0.05);
+  --shadow-card: 0 1px 2px rgba(31, 61, 43, 0.05), 0 12px 32px -14px rgba(31, 61, 43, 0.12);
+  --shadow-card-hover: 0 1px 2px rgba(31, 61, 43, 0.06), 0 22px 48px -18px rgba(31, 61, 43, 0.18);
 }
 
 @theme inline {
@@ -63,6 +36,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 body {
@@ -107,14 +84,14 @@ body {
 
 /* Text gradient */
 .text-gradient {
-  background: linear-gradient(115deg, #818cf8 0%, #c4b5fd 38%, #38bdf8 100%);
+  background: linear-gradient(115deg, var(--fg) 0%, var(--highlight) 52%, var(--fg) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .light .text-gradient {
-  background: linear-gradient(115deg, #4338ca 0%, #6366f1 46%, #0284c7 100%);
+  background: linear-gradient(115deg, var(--fg) 0%, var(--highlight) 55%, var(--fg) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

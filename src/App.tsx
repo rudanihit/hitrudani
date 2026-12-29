@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { NAV_ITEMS } from './data/portfolioData';
 import { useActiveSection } from './hooks/useActiveSection';
-import { useTheme } from './hooks/useTheme';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -20,7 +19,6 @@ import { CommandPalette } from './components/ui/CommandPalette';
 export default function App() {
   const sectionIds = useMemo(() => NAV_ITEMS.map((item) => item.id), []);
   const activeSection = useActiveSection(sectionIds);
-  const { theme, toggleTheme } = useTheme();
   const [commandOpen, setCommandOpen] = useState(false);
 
   // Global Cmd+K / Ctrl+K shortcut for Command Palette
@@ -40,8 +38,6 @@ export default function App() {
       <ScrollProgress />
       <Navbar
         activeSection={activeSection}
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onOpenCommand={() => setCommandOpen(true)}
       />
       <main>
@@ -60,8 +56,6 @@ export default function App() {
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
-        theme={theme}
-        onToggleTheme={toggleTheme}
       />
     </div>
   );

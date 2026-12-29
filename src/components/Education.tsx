@@ -61,7 +61,7 @@ export function Education() {
                               </span>
                             )}
                           </div>
-                          <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[var(--fg)]">
+                          <h3 className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-[var(--highlight)]">
                             {edu.degree}
                           </h3>
                           <p className="mt-1 text-sm text-[var(--fg-secondary)]">

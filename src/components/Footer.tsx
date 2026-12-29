@@ -28,7 +28,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-[var(--border)] bg-[var(--bg-subtle)]/65">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/45 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-2)]/55 to-transparent"
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
@@ -43,7 +43,7 @@ export function Footer() {
               </span>
               <span>{PROFILE.shortLogo}</span>
             </a>
-            <p className="mt-2.5 text-sm text-[var(--fg-secondary)]">{PROFILE.role}</p>
+            <p className="mt-2.5 text-sm font-medium text-[var(--highlight)]">{PROFILE.role}</p>
             {istTime && (
               <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--fg-muted)]">
                 <Clock className="h-3 w-3 text-[var(--accent-bright)]" />

@@ -80,7 +80,7 @@ export function About() {
                         <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--fg-muted)]">
                           {item.label}
                         </p>
-                        <p className="mt-1 text-[0.98rem] font-semibold leading-snug text-[var(--fg)]">
+                        <p className="mt-1 text-[0.98rem] font-semibold leading-snug text-[var(--highlight)]">
                           {item.value}
                         </p>
                         <p className="mt-0.5 text-xs text-[var(--fg-secondary)]">{item.meta}</p>

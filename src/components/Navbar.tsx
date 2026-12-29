@@ -1,20 +1,15 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Command, Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { Command, Download, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE, RESUME_FILENAME, RESUME_PATH } from '../data/portfolioData';
-import type { Theme } from '../hooks/useTheme';
 
 interface NavbarProps {
   activeSection: string;
-  theme: Theme;
-  onToggleTheme: () => void;
   onOpenCommand: () => void;
 }
 
 export function Navbar({
   activeSection,
-  theme,
-  onToggleTheme,
   onOpenCommand,
 }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
@@ -56,7 +51,7 @@ export function Navbar({
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-bold tracking-tight text-[var(--accent-bright)] shadow-sm transition-transform duration-200 group-hover:scale-105">
             HR
           </span>
-          <span className="whitespace-nowrap font-semibold tracking-[0.08em]">
+          <span className="whitespace-nowrap font-semibold tracking-[0.08em] text-[var(--highlight)]">
             {PROFILE.shortLogo}
           </span>
         </a>
@@ -104,20 +99,10 @@ export function Navbar({
             <span className="font-mono text-[11px]">K</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
           <a
             href={RESUME_PATH}
             download={RESUME_FILENAME}
-            className="group relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-[var(--accent)] px-3.5 text-[13px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[var(--accent-bright)] hover:shadow-indigo-500/25"
+            className="group relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-[var(--accent)] px-3.5 text-[13px] font-medium text-white shadow-sm transition-all duration-200 hover:bg-[var(--accent-bright)]"
           >
             <span aria-hidden="true" className="shimmer-overlay" />
             <Download className="relative h-3.5 w-3.5" />
@@ -134,14 +119,6 @@ export function Navbar({
             className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-secondary)]"
           >
             <Command className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--fg-secondary)]"
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
           <button
             type="button"

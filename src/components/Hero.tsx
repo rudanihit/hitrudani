@@ -28,11 +28,11 @@ export function Hero({ onOpenCommand }: HeroProps) {
       />
       <div
         aria-hidden="true"
-        className="hero-beam pointer-events-none absolute -top-32 left-[18%] h-[520px] w-[2px] rotate-[28deg] bg-gradient-to-b from-transparent via-indigo-400/55 to-transparent blur-[1px]"
+        className="hero-beam pointer-events-none absolute -top-32 left-[18%] h-[520px] w-[2px] rotate-[28deg] bg-gradient-to-b from-transparent via-[var(--accent)]/55 to-transparent blur-[1px]"
       />
       <div
         aria-hidden="true"
-        className="hero-beam-delayed pointer-events-none absolute -top-24 right-[28%] h-[480px] w-[1.5px] rotate-[28deg] bg-gradient-to-b from-transparent via-sky-400/45 to-transparent blur-[1px]"
+        className="hero-beam-delayed pointer-events-none absolute -top-24 right-[28%] h-[480px] w-[1.5px] rotate-[28deg] bg-gradient-to-b from-transparent via-[var(--accent-2)]/45 to-transparent blur-[1px]"
       />
       <div
         aria-hidden="true"
@@ -68,9 +68,10 @@ export function Hero({ onOpenCommand }: HeroProps) {
             initial={{ opacity: 0, y: 22, filter: 'blur(8px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.68, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl font-bold tracking-[-0.042em] text-[var(--fg)] sm:text-5xl lg:text-[3.85rem] lg:leading-[1.05]"
+            className="text-4xl font-bold tracking-[-0.042em] text-[var(--highlight)] sm:text-5xl lg:text-[3.85rem] lg:leading-[1.05]"
           >
-            {PROFILE.heroHeading}
+            <span>Hello, I'm </span>
+            <span className="text-[var(--highlight)]">{PROFILE.name}</span>
           </motion.h1>
 
           <motion.p
@@ -79,7 +80,7 @@ export function Hero({ onOpenCommand }: HeroProps) {
             transition={{ duration: 0.62, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="mt-3.5 text-xl font-semibold tracking-[-0.02em] sm:text-2xl lg:text-[1.7rem]"
           >
-            <span className="text-gradient">{PROFILE.role}</span>
+            <span className="text-[var(--highlight)]">{PROFILE.role}</span>
           </motion.p>
 
           <motion.p
@@ -109,7 +110,7 @@ export function Hero({ onOpenCommand }: HeroProps) {
           >
             <a
               href="#projects"
-              className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-xl bg-[var(--accent)] px-5 text-sm font-medium text-white shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-bright)] hover:shadow-indigo-500/35 active:translate-y-0 active:scale-[0.98]"
+              className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-xl bg-[var(--highlight)] px-5 text-sm font-semibold text-[var(--fg)] shadow-lg shadow-[rgba(201,111,66,0.20)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#d97948] hover:text-[#315f38] active:translate-y-0 active:scale-[0.98]"
             >
               <span aria-hidden="true" className="shimmer-overlay" />
               <span className="relative">Explore My Work</span>
@@ -118,7 +119,7 @@ export function Hero({ onOpenCommand }: HeroProps) {
 
             <a
               href="#contact"
-              className="group inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-bright)]/55 hover:bg-[var(--surface-hover)] active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--highlight)] bg-[var(--surface)] px-5 text-sm font-semibold text-[var(--highlight)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--highlight)]/10 active:translate-y-0 active:scale-[0.98]"
             >
               <span>Let's Connect</span>
               <ArrowRight className="h-4 w-4 text-[var(--fg-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--accent-bright)]" />
@@ -127,7 +128,7 @@ export function Hero({ onOpenCommand }: HeroProps) {
             <a
               href={RESUME_PATH}
               download={RESUME_FILENAME}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--border)] px-4 text-sm font-medium text-[var(--fg-secondary)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] hover:text-[var(--fg)]"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--highlight)] px-4 text-sm font-semibold text-[var(--highlight)] transition-colors duration-200 hover:bg-[var(--highlight)]/10"
             >
               <Download className="h-4 w-4" />
               <span>Resume</span>

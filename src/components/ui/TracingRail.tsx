@@ -32,7 +32,7 @@ export function TracingRail({ children }: TracingRailProps) {
       <motion.div
         aria-hidden="true"
         style={{ scaleY }}
-        className="absolute top-2 bottom-2 left-4 w-[2px] origin-top rounded-full bg-gradient-to-b from-indigo-500 via-violet-400 to-sky-400 shadow-[0_0_12px_rgba(129,140,248,0.55)] md:left-6"
+        className="absolute top-2 bottom-2 left-4 w-[2px] origin-top rounded-full bg-gradient-to-b from-[var(--accent)] via-[var(--accent-bright)] to-[var(--accent-2)] shadow-[0_0_12px_rgba(15,118,110,0.28)] md:left-6"
       />
       {children}
     </div>

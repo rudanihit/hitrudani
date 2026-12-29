@@ -23,11 +23,11 @@ export function DeveloperWorkbench() {
       {/* Ambient soft glow behind IDE card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-5 rounded-3xl bg-gradient-to-tr from-indigo-500/22 via-violet-500/12 to-sky-400/20 blur-2xl"
+        className="pointer-events-none absolute -inset-5 rounded-3xl bg-gradient-to-tr from-[var(--accent)]/18 via-[var(--accent-soft)] to-[var(--accent-2)]/10 blur-2xl"
       />
 
       {/* Main Code Window with Magic UI Rotating BorderBeam */}
-      <div className="border-beam relative overflow-hidden rounded-2xl border border-white/10 bg-[#0b0c12] shadow-[0_28px_84px_-22px_rgba(0,0,0,0.88)]">
+      <div className="border-beam relative overflow-hidden rounded-2xl border border-white/10 bg-[#11251a] shadow-[0_28px_84px_-22px_rgba(31,61,43,0.55)]">
         {/* Window Top Chrome */}
         <div className="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.025] px-4 py-3">
           <div className="flex items-center gap-1.5">
@@ -36,10 +36,12 @@ export function DeveloperWorkbench() {
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/75" />
           </div>
           <div className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
-            <Terminal className="h-3 w-3 text-indigo-400" />
+            <Terminal className="h-3 w-3 text-[var(--accent-bright)]" />
             <span>hit-rudani / workspace</span>
           </div>
-          <div className="w-10" />
+          <span className="rounded border border-[#ffb38a]/35 bg-[#ffb38a]/10 px-2 py-1 font-mono text-[9px] font-semibold tracking-[0.08em] text-[#ffb38a]">
+            SWITCH TABS
+          </span>
         </div>
 
         {/* File Tabs */}
@@ -53,15 +55,15 @@ export function DeveloperWorkbench() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`relative cursor-pointer whitespace-nowrap px-4 py-2.5 font-mono text-[12px] transition-colors ${
                   isActive
-                    ? 'bg-[#0b0c12] text-indigo-300'
-                    : 'text-zinc-500 hover:bg-white/[0.03] hover:text-zinc-300'
+                    ? 'bg-[#ffb38a]/12 text-[#ffb38a]'
+                    : 'text-zinc-300 hover:bg-white/[0.05] hover:text-[#72c98b]'
                 }`}
               >
                 {tab.filename}
                 {isActive && (
                   <motion.span
                     layoutId="workbench-tab-line"
-                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-indigo-400 to-sky-400"
+                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)]"
                   />
                 )}
               </button>
@@ -86,7 +88,7 @@ export function DeveloperWorkbench() {
             <span>UTF-8</span>
             <span className="hidden sm:inline">B.E. IT · CGPA 8.11</span>
           </div>
-          <span className="text-indigo-300">Ahmedabad, IN</span>
+          <span className="text-[var(--accent-bright)]">Ahmedabad, IN</span>
         </div>
       </div>
 
@@ -97,7 +99,7 @@ export function DeveloperWorkbench() {
         className="mt-4 flex flex-wrap justify-between gap-2.5 sm:mt-0"
       >
         <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#12131c]/95 px-3 py-2 text-xs text-zinc-200 shadow-xl backdrop-blur-md sm:absolute sm:-bottom-5 sm:-left-5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-indigo-500/15 text-indigo-400">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent-bright)]">
             <Server className="h-3.5 w-3.5" />
           </span>
           <div>
@@ -107,7 +109,7 @@ export function DeveloperWorkbench() {
         </div>
 
         <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#12131c]/95 px-3 py-2 text-xs text-zinc-200 shadow-xl backdrop-blur-md sm:absolute sm:-right-4 sm:-top-5">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-sky-500/15 text-sky-400">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent-soft)] text-[var(--accent-bright)]">
             <Database className="h-3.5 w-3.5" />
           </span>
           <div>
@@ -133,43 +135,43 @@ function ProfileCode() {
   return (
     <>
       <Line n={1}>
-        <span className="text-violet-400">const</span>{' '}
-        <span className="text-sky-300">developer</span> = {'{'}
+        <span className="text-[#b7c5b9]">const</span>{' '}
+        <span className="text-[#72c98b]">developer</span> = {'{'}
       </Line>
       <Line n={2}>
-        <span className="pl-4 text-zinc-400">name:</span>{' '}
-        <span className="text-emerald-300">'Hit Rudani'</span>,
+        <span className="pl-4 text-[#d9ad63]">name:</span>{' '}
+        <span className="text-[#ffb38a]">'Hit Rudani'</span>,
       </Line>
       <Line n={3}>
-        <span className="pl-4 text-zinc-400">role:</span>{' '}
-        <span className="text-emerald-300">'Full-Stack Web Developer'</span>,
+        <span className="pl-4 text-[#d9ad63]">role:</span>{' '}
+        <span className="text-[#ffb38a]">'Full-Stack & Node.js Backend Developer'</span>,
       </Line>
       <Line n={4}>
-        <span className="pl-4 text-zinc-400">degree:</span>{' '}
-        <span className="text-emerald-300">'B.E. Information Technology'</span>,
+        <span className="pl-4 text-[#d9ad63]">degree:</span>{' '}
+        <span className="text-[#ffb38a]">'B.E. Information Technology'</span>,
       </Line>
       <Line n={5}>
-        <span className="pl-4 text-zinc-400">cgpa:</span>{' '}
-        <span className="text-amber-300">8.11</span>,
+        <span className="pl-4 text-[#d9ad63]">cgpa:</span>{' '}
+        <span className="text-[#ffb38a]">8.11</span>,
       </Line>
       <Line n={6}>
-        <span className="pl-4 text-zinc-400">focus:</span> [
-        <span className="text-emerald-300">'REST APIs'</span>,{' '}
-        <span className="text-emerald-300">'Web Apps'</span>],
+        <span className="pl-4 text-[#d9ad63]">focus:</span> [
+        <span className="text-[#ffb38a]">'REST APIs'</span>,{' '}
+        <span className="text-[#ffb38a]">'Computer Vision'</span>],
       </Line>
       <Line n={7}>
-        <span className="pl-4 text-zinc-400">location:</span>{' '}
-        <span className="text-emerald-300">'Ahmedabad, Gujarat'</span>,
+        <span className="pl-4 text-[#d9ad63]">location:</span>{' '}
+        <span className="text-[#ffb38a]">'Ahmedabad, Gujarat'</span>,
       </Line>
       <Line n={8}>
-        <span className="pl-4 text-zinc-400">status:</span>{' '}
-        <span className="text-indigo-300">'Open to Opportunities'</span>
+        <span className="pl-4 text-[#d9ad63]">status:</span>{' '}
+        <span className="text-[#ffb38a]">'Open to Opportunities'</span>
       </Line>
       <Line n={9}>{'}'}</Line>
       <Line n={10} />
       <Line n={11}>
-        <span className="text-violet-400">export default</span>{' '}
-        <span className="text-sky-300">developer</span>;
+        <span className="text-[#d9ad63]">export default</span>{' '}
+        <span className="text-[#ffb38a]">developer</span>;
       </Line>
     </>
   );
@@ -182,34 +184,34 @@ function ApiCode() {
         <span className="text-zinc-500">// Example Express workflow pattern</span>
       </Line>
       <Line n={2}>
-        <span className="text-sky-300">router</span>.
-        <span className="text-indigo-300">post</span>(
+        <span className="text-[#ffb38a]">router</span>.
+        <span className="text-[#d9ad63]">post</span>(
       </Line>
       <Line n={3}>
-        <span className="pl-4 text-emerald-300">'/rewards/claim'</span>,
+        <span className="pl-4 text-[#72c98b]">'/rewards/claim'</span>,
       </Line>
       <Line n={4}>
-        <span className="pl-4 text-amber-300">verifyJWT</span>,
+        <span className="pl-4 text-[#d9ad63]">verifyJWT</span>,
       </Line>
       <Line n={5}>
-        <span className="pl-4 text-amber-300">validateRequest</span>,
+        <span className="pl-4 text-[#d9ad63]">validateRequest</span>,
       </Line>
       <Line n={6}>
-        <span className="pl-4 text-amber-300">checkDeviceRisk</span>,
+        <span className="pl-4 text-[#d9ad63]">checkDeviceRisk</span>,
       </Line>
       <Line n={7}>
-        <span className="pl-4 text-violet-400">async</span> (req, res, next) {'=> {'}
+        <span className="pl-4 text-[#d9ad63]">async</span> (req, res, next) {'=> {'}
       </Line>
       <Line n={8}>
-        <span className="pl-8 text-violet-400">try</span> {'{'}
+        <span className="pl-8 text-[#d9ad63]">try</span> {'{'}
       </Line>
       <Line n={9}>
         <span className="pl-12 text-zinc-300">const result = await</span>{' '}
-        <span className="text-sky-300">processTx</span>(req);
+        <span className="text-[#ffb38a]">processTx</span>(req);
       </Line>
       <Line n={10}>
-        <span className="pl-12 text-violet-400">return</span> res.status(
-        <span className="text-amber-300">200</span>).json(result);
+        <span className="pl-12 text-[#d9ad63]">return</span> res.status(
+        <span className="text-[#72c98b]">200</span>).json(result);
       </Line>
       <Line n={11}>
         <span className="pl-8">{'}'} catch (err) {'{ next(err); }'}</span>
@@ -226,7 +228,7 @@ function StackCode() {
   return (
     <div className="space-y-3 pt-1">
       <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-zinc-500">
-        <Lock className="h-3 w-3 text-indigo-400" />
+        <Lock className="h-3 w-3 text-[var(--accent-bright)]" />
         <span>Verified Resume Stack</span>
       </div>
       {[
@@ -235,16 +237,17 @@ function StackCode() {
         { group: 'Database', items: 'MongoDB · Mongoose · MySQL · PostgreSQL' },
         { group: 'Security', items: 'JWT · RBAC · Sessions · Validation' },
         { group: 'Cloud/Tools', items: 'Cloudinary · AWS S3 · Multer · Postman' },
+        { group: 'AI/CV', items: 'OpenCV · NumPy · MediaPipe · Generative AI' },
       ].map((row) => (
         <div
           key={row.group}
           className="flex items-start justify-between gap-3 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2"
         >
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-indigo-300">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-[#ffd16f]">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#ffb38a]" />
             {row.group}
           </span>
-          <span className="text-right text-[11.5px] text-zinc-300">{row.items}</span>
+          <span className="text-right text-[11.5px] text-[#ffb38a]">{row.items}</span>
         </div>
       ))}
     </div>

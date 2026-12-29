@@ -24,7 +24,7 @@ export interface ExperienceItem {
 }
 
 export interface ProjectItem {
-  id: 'ice-cream-delights' | 'youtube-backend-api';
+  id: 'ice-cream-delights' | 'driveguard-ai';
   title: string;
   subtitle: string;
   year: string;
@@ -47,17 +47,17 @@ export interface EducationItem {
   current?: boolean;
 }
 
-export const RESUME_PATH = '/Hit_Rudani_Resume.pdf';
-export const RESUME_FILENAME = 'Hit_Rudani_Resume.pdf';
+export const RESUME_PATH = '/Hit_Rudani_Resume_Final7.pdf';
+export const RESUME_FILENAME = 'Hit_Rudani_Resume_Final7.pdf';
 
 export const PROFILE = {
   name: 'Hit Rudani',
   shortLogo: 'HIT RUDANI',
-  role: 'Full-Stack Web Developer',
+  role: 'Full-Stack & Node.js Backend Developer',
   heroHeading: "Hello, I'm Hit Rudani.",
   heroSupporting:
-    'I build responsive web applications and scalable backend systems using JavaScript, Node.js, Express.js, PHP, and modern database technologies.',
-  heroTagline: 'Turning ideas into functional, reliable, and user-focused web experiences.',
+    'I build secure REST APIs and responsive web applications using JavaScript, Node.js, Express.js, PHP, and modern database technologies.',
+  heroTagline: 'Growing in AI and computer vision while delivering reliable, user-focused software.',
   availability: 'Open to Opportunities',
   location: 'Ahmedabad, Gujarat, India',
   email: 'rudanihit@gmail.com',
@@ -79,10 +79,10 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  'I am a final-year Information Technology engineering student with a CGPA of 8.11 and hands-on experience in full-stack web development.',
-  'I enjoy building practical web applications, developing RESTful APIs, working with databases, and solving real-world technical problems.',
-  'My experience includes developing e-commerce platforms, backend systems, authentication workflows, and database-driven applications.',
-  'I am currently looking for entry-level Full-Stack Developer or Backend Developer opportunities where I can contribute, learn, and grow as a developer.',
+  'I am a final-year Information Technology engineering student with a CGPA of 8.11, seeking entry-level web, backend, Node.js or full-stack developer opportunities.',
+  'I build secure REST APIs with Node.js, Express.js, MongoDB and JWT authentication, and create responsive web applications with JavaScript and PHP.',
+  'My internship experience includes referral and rewards systems, transaction-safe reward processing, fraud detection, and API testing with Postman and MongoDB Compass.',
+  'I am also growing in AI and computer vision, with hands-on experience in real-time facial landmark detection and drowsiness monitoring.',
 ];
 
 export const ABOUT_HIGHLIGHTS = [
@@ -157,6 +157,21 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
   },
   {
+    title: 'AI & Computer Vision',
+    description: 'Real-time vision pipelines and practical generative AI fundamentals.',
+    icon: 'cpu',
+    span: 'lg:col-span-3',
+    items: [
+      'Computer Vision',
+      'MediaPipe',
+      'OpenCV',
+      'NumPy',
+      'Facial Landmark Detection',
+      'Real-Time Video Processing',
+      'Generative AI',
+    ],
+  },
+  {
     title: 'Programming Languages',
     description: 'Core languages used across web and problem-solving projects.',
     icon: 'code',
@@ -198,12 +213,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     liveDemoLabel: 'Live Demo',
     technologies: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Postman'],
     responsibilities: [
-      'Developed a referral and rewards backend with milestone-based reward processing.',
-      'Built secure REST APIs with JWT authentication.',
-      'Implemented validation and centralized error handling.',
-      'Worked on transaction-safe reward processing.',
-      'Implemented fraud detection and device-risk checks.',
-      'Tested and documented APIs using Postman and MongoDB Compass.',
+      'Built a referral and rewards backend with Node.js, Express.js, MongoDB and Mongoose.',
+      'Implemented 5 reward milestones and 5 referral API endpoints for creation, dashboards, statistics, progress tracking and completion.',
+      'Developed secure REST APIs with JWT authentication, request validation and centralized error handling.',
+      'Made reward processing transaction-safe so reward updates complete fully or not at all.',
+      'Implemented 5 fraud-detection checks: self-referral, email matching, phone matching, referral history and device association.',
+      'Verified referral, reward, authentication and API workflows using Postman and MongoDB Compass.',
     ],
   },
   {
@@ -214,11 +229,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     mode: 'Remote',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Git'],
     responsibilities: [
-      'Developed responsive and cross-browser web pages improving UI consistency across devices.',
-      'Built practical web applications using modern web development practices.',
-      'Debugged, tested, and optimized application features to improve performance and user experience.',
-      'Worked with Git-based version control workflows in a remote team setting.',
-      'Improved frontend development and problem-solving skills through deadline-driven project work.',
+      'Developed responsive web pages with HTML5, CSS3 and JavaScript (ES6+) that work across browsers and screen sizes.',
+      'Built GrownLocal, a project-based web application, following modern web development practices and Git version control.',
+      'Debugged, tested and optimized application features to improve performance and user experience.',
     ],
   },
 ];
@@ -244,23 +257,23 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'youtube-backend-api',
-    title: 'YouTube-Style Backend API',
-    subtitle: 'RESTful Video-Sharing Backend Architecture',
-    year: '2026',
-    category: 'Backend · REST API',
+    id: 'driveguard-ai',
+    title: 'DriveGuard AI',
+    subtitle: 'Real-Time Driver Drowsiness Detection System',
+    year: '2025',
+    category: 'AI · Computer Vision',
     description:
-      'Architected a RESTful backend API for a YouTube-like video-sharing platform with authentication, media management, and social interaction features.',
-    technologies: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Cloudinary', 'Multer', 'JWT'],
+      'Built a real-time Python system that detects driver drowsiness from a live webcam feed using facial landmarks and temporal decision logic.',
+    technologies: ['Python 3.10', 'OpenCV', 'NumPy', 'MediaPipe', 'Face Landmarker'],
     features: [
-      'JWT-based authentication and secure user management',
-      'Video upload, CRUD operations, publish and unpublish functionality',
-      'Comments and playlists management',
-      'Subscriptions, tweets, and likes',
-      'Search and pagination',
-      'Cloudinary media storage with Multer and asset deletion',
-      'MongoDB relationships using Mongoose',
-      'API testing and documentation using Postman',
+      'Real-time webcam facial landmark tracking',
+      'Eye Aspect Ratio and Mouth Aspect Ratio analysis',
+      'Temporal frame logic to avoid accidental alerts',
+      'Per-driver calibration with personalized thresholds',
+      'Audio alert for detected drowsiness',
+      'Department poster documentation',
+      'Future scope for ML classification and head-pose tracking',
+      'Night-time support identified as a future enhancement',
     ],
   },
 ];
@@ -307,10 +320,5 @@ export const ACHIEVEMENTS = [
     title: 'Student Coordinator — Placement Drive Activities',
     detail: 'Served as Student Coordinator for Placement Drive Activities at Government Engineering College, Modasa.',
     meta: 'Leadership & Coordination',
-  },
-  {
-    title: 'Real-World Full-Stack Web Applications',
-    detail: 'Built multiple real-world web applications using JavaScript, DOM manipulation, PHP, and MySQL.',
-    meta: 'Practical Engineering',
   },
 ];
