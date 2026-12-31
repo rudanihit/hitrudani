@@ -1,12 +1,16 @@
 import { useState } from 'react';
 import {
+  BarChart3,
+  Gift,
   Database,
   Image as ImageIcon,
   Lock,
   MessageSquare,
   Shield,
   ShoppingBag,
+  Upload,
   Users,
+  Video,
 } from 'lucide-react';
 
 export function IceCreamPreview() {
@@ -218,6 +222,88 @@ export function DriveGuardPreview() {
             : 'Monitors mouth landmarks over time to detect yawning without one-frame false alerts.'}
         </p>
       </div>
+    </div>
+  );
+}
+
+export function VeloopRewardsPreview() {
+  return (
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12] p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <span className="font-mono text-[10.5px] text-zinc-400">VEloop · Rewards API</span>
+        <span className="rounded-md border border-emerald-400/20 bg-emerald-500/10 px-2 py-1 font-mono text-[10px] text-emerald-300">Live</span>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {[
+          ['5', 'Reward milestones'],
+          ['5', 'Referral APIs'],
+          ['JWT', 'Secure auth'],
+          ['MongoDB', 'Persistent data'],
+        ].map(([value, label]) => (
+          <div key={label} className="rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
+            <Gift className="h-4 w-4 text-[var(--accent-bright)]" />
+            <p className="mt-2 text-lg font-semibold text-zinc-100">{value}</p>
+            <p className="mt-1 text-[10.5px] text-zinc-500">{label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 font-mono text-[10px] text-zinc-500">Transaction-safe processing · Fraud detection</p>
+    </div>
+  );
+}
+
+export function UberRidesPreview() {
+  return (
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12] p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <span className="font-mono text-[10.5px] text-zinc-400">Uber Rides · Data Analysis</span>
+        <span className="rounded-md border border-[var(--accent-bright)]/20 bg-[var(--accent-soft)] px-2 py-1 font-mono text-[10px] text-[var(--accent-bright)]">1,156 rows</span>
+      </div>
+      <div className="mt-4 flex flex-1 items-end gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] p-4">
+        {[34, 58, 82, 66, 48, 72, 44].map((height, index) => (
+          <div
+            key={index}
+            className="flex-1 rounded-t-sm bg-gradient-to-t from-[var(--accent)] to-[var(--accent-2)] opacity-80"
+            style={{ height: `${height}%` }}
+          />
+        ))}
+      </div>
+      <p className="mt-4 inline-flex items-center gap-2 font-mono text-[10px] text-zinc-500">
+        <BarChart3 className="h-3.5 w-3.5 text-[var(--accent-bright)]" />
+        Pandas · NumPy · Matplotlib · Seaborn
+      </p>
+    </div>
+  );
+}
+
+export function ChaiBackendPreview() {
+  const modules = [
+    { label: 'Video API', icon: Video, value: '41 endpoints' },
+    { label: 'Media Uploads', icon: Upload, value: 'Cloudinary' },
+    { label: 'Community', icon: MessageSquare, value: 'Comments & likes' },
+    { label: 'Data Layer', icon: Database, value: 'MongoDB + Mongoose' },
+  ];
+
+  return (
+    <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0b0b12] p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <span className="font-mono text-[10.5px] text-zinc-400">Chai Backend · REST API</span>
+        <span className="rounded-md border border-teal-400/20 bg-teal-500/10 px-2 py-1 font-mono text-[10px] text-teal-300">
+          YouTube-style
+        </span>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {modules.map(({ label, icon: Icon, value }) => (
+          <div key={label} className="rounded-lg border border-white/[0.07] bg-white/[0.025] p-3">
+            <Icon className="h-4 w-4 text-teal-300" />
+            <p className="mt-2 text-xs font-semibold text-zinc-200">{label}</p>
+            <p className="mt-1 text-[10px] text-zinc-500">{value}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 font-mono text-[10px] text-zinc-500">
+        Express.js · JWT auth · Multer · Postman docs
+      </p>
     </div>
   );
 }

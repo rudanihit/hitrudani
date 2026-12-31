@@ -296,6 +296,166 @@ body {
   outline-offset: 2px;
 }
 
+.project-door-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+  perspective: 1200px;
+}
+
+.project-door-card {
+  --door-frame: #32160f;
+  --door-accent: #e0a57b;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.56;
+  overflow: hidden;
+  border: 12px solid var(--door-frame);
+  border-bottom-width: 10px;
+  border-radius: 5px 5px 2px 2px;
+  padding: 0;
+  background: #0b0c0e;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--door-accent) 48%, transparent),
+    0 18px 34px rgba(5,12,30,0.34);
+  color: #f4f0e5;
+  text-align: center;
+  transform-origin: left center;
+  transition: transform 440ms cubic-bezier(.22,1,.36,1), box-shadow 440ms ease;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.project-door-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 7px;
+  border: 2px solid color-mix(in srgb, var(--door-accent) 62%, transparent);
+  box-shadow:
+    inset 0 0 0 3px rgba(0,0,0,0.32),
+    inset 0 0 0 5px rgba(255,255,255,0.08),
+    0 0 0 1px rgba(0,0,0,0.6);
+  content: "";
+  pointer-events: none;
+}
+
+.project-door-card::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 24%, rgba(255,255,255,0.2) 49%, transparent 54%);
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  opacity: 0;
+  content: "";
+  pointer-events: none;
+  transition: background-position 650ms ease, opacity 300ms ease;
+}
+
+.project-door-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: filter 450ms ease, transform 700ms cubic-bezier(.22,1,.36,1);
+}
+
+.door-tone-1 { --door-frame: #35170f; --door-accent: #f2a17e; --door-image-filter: sepia(0.08) saturate(1.12) brightness(0.84); }
+.door-tone-2 { --door-frame: #032b2b; --door-accent: #70e1d3; --door-image-filter: hue-rotate(133deg) saturate(0.76) brightness(0.76) contrast(1.08); }
+.door-tone-3 { --door-frame: #302006; --door-accent: #f1cb55; --door-image-filter: hue-rotate(-8deg) sepia(0.64) saturate(1.14) brightness(0.84); }
+.door-tone-4 { --door-frame: #000000; --door-accent: #d3d0c8; --door-image-filter: grayscale(1) brightness(0.4) contrast(1.16); }
+.door-tone-5 { --door-frame: #170b46; --door-accent: #b5a2ff; --door-image-filter: hue-rotate(235deg) saturate(0.82) brightness(0.68) contrast(1.12); }
+
+.project-door-photo {
+  filter: var(--door-image-filter);
+}
+
+.project-door-card:hover,
+.project-door-card:focus-visible {
+  z-index: 1;
+  transform: translateY(-5px);
+  box-shadow: inset 0 0 0 2px var(--door-accent), 0 26px 48px rgba(5,12,30,0.48);
+}
+
+.project-door-card:hover .project-door-photo,
+.project-door-card:focus-visible .project-door-photo {
+  filter: var(--door-image-filter) brightness(1.08);
+  transform: perspective(1000px) rotateY(-2deg) scale(1.025);
+  transform-origin: left center;
+}
+
+.project-door-card:hover::after,
+.project-door-card:focus-visible::after {
+  opacity: 1;
+  background-position: 0 0;
+}
+
+.project-door-title {
+  position: absolute;
+  z-index: 3;
+  top: 8%;
+  left: 50%;
+  width: 90%;
+  transform: translateX(-50%);
+  border: 2px solid var(--door-accent);
+  border-radius: 3px;
+  background: linear-gradient(110deg, rgba(3,5,8,0.97), rgba(16,14,18,0.96), rgba(3,5,8,0.97));
+  padding: 0.42rem 0.4rem;
+  color: var(--door-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.78rem, 1.05vw, 0.98rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--door-accent) 58%, transparent);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,0.2),
+    0 0 14px color-mix(in srgb, var(--door-accent) 34%, transparent),
+    0 5px 14px rgba(0,0,0,0.65);
+  transition: box-shadow 320ms ease, transform 320ms ease;
+}
+
+.project-door-card:hover .project-door-title,
+.project-door-card:focus-visible .project-door-title {
+  transform: translateX(-50%) scale(1.035);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,0.24),
+    0 0 20px color-mix(in srgb, var(--door-accent) 54%, transparent),
+    0 6px 16px rgba(0,0,0,0.7);
+}
+
+@media (max-width: 1100px) {
+  .project-door-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .project-door-card {
+    aspect-ratio: 0.62;
+  }
+}
+
+@media (max-width: 700px) {
+  .project-door-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-door-card {
+    aspect-ratio: 0.68;
+  }
+}
+
+@media (max-width: 520px) {
+  .project-door-list {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+  .project-door-card {
+    aspect-ratio: 0.65;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -308,5 +468,13 @@ body {
   .hero-beam,
   .hero-beam-delayed {
     animation: none;
+  }
+  .project-door-card {
+    transition: none;
+  }
+  .project-door-photo,
+  .project-door-card::after,
+  .project-door-title {
+    transition: none;
   }
 }

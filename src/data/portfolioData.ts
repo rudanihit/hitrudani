@@ -24,7 +24,7 @@ export interface ExperienceItem {
 }
 
 export interface ProjectItem {
-  id: 'ice-cream-delights' | 'driveguard-ai';
+  id: 'ice-cream-delights' | 'driveguard-ai' | 'veloop-rewards' | 'uber-rides-data-analysis' | 'chai-backend';
   title: string;
   subtitle: string;
   year: string;
@@ -100,6 +100,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     span: 'lg:col-span-2',
     items: [
       'JavaScript (ES6+)',
+      'TypeScript',
       'React.js (Beginner)',
       'HTML5',
       'CSS3',
@@ -176,7 +177,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     description: 'Core languages used across web and problem-solving projects.',
     icon: 'code',
     span: 'lg:col-span-2',
-    items: ['JavaScript', 'PHP', 'Python (Beginner)'],
+    items: ['JavaScript', 'TypeScript', 'PHP', 'Python'],
   },
   {
     title: 'Core Concepts',
@@ -238,6 +239,43 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'veloop-rewards',
+    title: 'VEloop Rewards',
+    subtitle: 'Referral and Rewards Backend Platform',
+    year: '2026',
+    category: 'Backend · Rewards System',
+    description:
+      'Built a referral and rewards platform with secure milestone processing, fraud checks, authentication, and API-driven dashboards.',
+    technologies: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Postman'],
+    features: [
+      'Built a referral and rewards backend with Node.js, Express.js, MongoDB and Mongoose',
+      'Implemented 5 reward milestones and 5 referral API endpoints for creation, dashboards, statistics, progress tracking and completion',
+      'Developed secure REST APIs with JWT authentication, request validation and centralized error handling',
+      'Made reward processing transaction-safe so reward updates complete fully or not at all',
+      'Implemented 5 fraud-detection checks: self-referral, email matching, phone matching, referral history and device association',
+      'Verified referral, reward, authentication and API workflows using Postman and MongoDB Compass',
+    ],
+    liveDemoUrl: 'https://veloop-rewards-frontend-5z15.onrender.com/',
+  },
+  {
+    id: 'uber-rides-data-analysis',
+    title: 'Uber Rides Data Analysis',
+    subtitle: 'Data Analysis Project',
+    year: '2026',
+    category: 'Data Analysis · Machine Learning',
+    description:
+      'Analyzed a 1,156-record Uber rides dataset to uncover ride patterns, data trends, and booking behavior using Python-based data science tools.',
+    technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Scikit-learn'],
+    features: [
+      'Cleaned data by handling null values and removing duplicates',
+      'Converted date-time fields and engineered time, month and weekday features',
+      'Visualized patterns with count, line, bar, box and distribution plots',
+      'Created correlation heatmaps and encoded categories with OneHotEncoder',
+      'Found that business rides dominate and afternoon bookings peak',
+      'Found that most trips are under 20 miles and winter rides dip',
+    ],
+  },
+  {
     id: 'ice-cream-delights',
     title: 'Ice Cream Delights',
     subtitle: 'Full-Stack E-Commerce Website',
@@ -274,6 +312,25 @@ export const PROJECTS: ProjectItem[] = [
       'Department poster documentation',
       'Future scope for ML classification and head-pose tracking',
       'Night-time support identified as a future enhancement',
+    ],
+  },
+  {
+    id: 'chai-backend',
+    title: 'YouTube-Style Backend API',
+    subtitle: 'Chai Backend',
+    year: '2026',
+    category: 'Backend · REST API',
+    description:
+      'Developed a maintainable YouTube-style video platform backend with 41 REST API endpoints using Node.js, Express.js, MongoDB and Mongoose.',
+    technologies: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Cloudinary', 'Multer', 'JWT', 'Postman'],
+    features: [
+      'Implemented JWT authentication and user management',
+      'Built video uploads, comments, likes, playlists and subscriptions',
+      'Added tweets and watch history features',
+      'Integrated Cloudinary and Multer for video and image uploads',
+      'Deleted associated media assets when content is removed',
+      'Designed MongoDB relationships with Mongoose',
+      'Tested endpoints in Postman and documented the API',
     ],
   },
 ];
